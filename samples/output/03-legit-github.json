@@ -1,0 +1,46 @@
+{
+  "file": "samples/03-legit-github.eml",
+  "subject": "[GitHub] A new sign-in from Chrome on Windows",
+  "from": "GitHub <notifications@github.com>",
+  "to": "sagar@example.com",
+  "date": "Tue, 24 Nov 2026 14:22:05 +0000",
+  "authentication": {
+    "spf": "pass",
+    "dkim": "pass",
+    "dmarc": "pass"
+  },
+  "received_hops": 2,
+  "risk_score": 0,
+  "verdict": "Clean",
+  "findings": [],
+  "urls": [
+    {
+      "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure",
+      "defanged": "hxxps://docs[.]github[.]com/en/authentication/keeping-your-account-and-data-secure",
+      "score": 0,
+      "reasons": []
+    },
+    {
+      "url": "https://github.com/settings/security",
+      "defanged": "hxxps://github[.]com/settings/security",
+      "score": 0,
+      "reasons": []
+    }
+  ],
+  "attachments": [],
+  "iocs": {
+    "domains": [
+      "docs[.]github[.]com",
+      "github[.]com"
+    ],
+    "ips": [
+      "192.30.252.204",
+      "192.30.252.205"
+    ],
+    "urls": [
+      "hxxps://docs[.]github[.]com/en/authentication/keeping-your-account-and-data-secure",
+      "hxxps://github[.]com/settings/security"
+    ],
+    "sha256": []
+  }
+}

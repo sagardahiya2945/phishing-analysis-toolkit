@@ -1,0 +1,55 @@
+{
+  "file": "samples/02-suspicious-bank.eml",
+  "subject": "Action required: re-verify your netbanking profile",
+  "from": "HDFC Bank Alerts <alerts@hdfc-notifications.com>",
+  "to": "customer@example.com",
+  "date": "Wed, 25 Nov 2026 18:03:11 +0000",
+  "authentication": {
+    "spf": "pass",
+    "dkim": "pass",
+    "dmarc": "not present"
+  },
+  "received_hops": 1,
+  "risk_score": 37,
+  "verdict": "Suspicious",
+  "findings": [
+    {
+      "severity": "high",
+      "points": 20,
+      "title": "From / Reply-To domain mismatch",
+      "detail": "From domain is hdfc-notifications.com but replies go to hdfc-helpdesk-mail.com. The visible sender is not who receives the reply."
+    },
+    {
+      "severity": "medium",
+      "points": 17,
+      "title": "Suspicious URL (35 pts): hxxp://hdfc[.]netbanking[.]secure-update[.]xyz/verify",
+      "detail": "suspicious / high-abuse TLD (.xyz); brand 'hdfc' appears in subdomains but the real domain is secure-update.xyz"
+    }
+  ],
+  "urls": [
+    {
+      "url": "http://hdfc.netbanking.secure-update.xyz/verify",
+      "defanged": "hxxp://hdfc[.]netbanking[.]secure-update[.]xyz/verify",
+      "score": 35,
+      "reasons": [
+        "suspicious / high-abuse TLD (.xyz)",
+        "brand 'hdfc' appears in subdomains but the real domain is secure-update.xyz"
+      ]
+    }
+  ],
+  "attachments": [],
+  "iocs": {
+    "domains": [
+      "hdfc-helpdesk-mail[.]com",
+      "hdfc-notifications[.]com",
+      "hdfc[.]netbanking[.]secure-update[.]xyz"
+    ],
+    "ips": [
+      "203.0.113.88"
+    ],
+    "urls": [
+      "hxxp://hdfc[.]netbanking[.]secure-update[.]xyz/verify"
+    ],
+    "sha256": []
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "file": "samples/01-phishing-paypal.eml",
+  "subject": "URGENT: Your account has been limited - verify within 24 hours",
+  "from": "PayPal Security <security@secure-login-center.xyz>",
+  "to": "victim@example.com",
+  "date": "Thu, 26 Nov 2026 09:12:44 +0000",
+  "authentication": {
+    "spf": "fail",
+    "dkim": "fail",
+    "dmarc": "fail"
+  },
+  "received_hops": 2,
+  "risk_score": 100,
+  "verdict": "Malicious",
+  "findings": [
+    {
+      "severity": "high",
+      "points": 20,
+      "title": "From / Reply-To domain mismatch",
+      "detail": "From domain is secure-login-center.xyz but replies go to support-desk-mail.com. The visible sender is not who receives the reply."
+    },
+    {
+      "severity": "medium",
+      "points": 10,
+      "title": "Return-Path domain differs from From",
+      "detail": "Envelope sender domain is bulk-mailer-send.net, From domain is secure-login-center.xyz."
+    },
+    {
+      "severity": "high",
+      "points": 20,
+      "title": "SPF fail",
+      "detail": "The sending server was not authorised by the From domain's SPF record."
+    },
+    {
+      "severity": "high",
+      "points": 15,
+      "title": "DKIM fail",
+      "detail": "The DKIM signature did not verify \u2014 the message was not signed by, or was altered after leaving, the claiming domain."
+    },
+    {
+      "severity": "high",
+      "points": 20,
+      "title": "DMARC fail",
+      "detail": "The message failed DMARC alignment \u2014 the From domain's own policy says this mail is not legitimately from them."
+    },
+    {
+      "severity": "high",
+      "points": 20,
+      "title": "Display name impersonates a brand",
+      "detail": "Display name claims 'PayPal Security' but the actual sending domain is secure-login-center.xyz."
+    },
+    {
+      "severity": "high",
+      "points": 30,
+      "title": "Suspicious URL (75 pts): hxxp://paypal[.]com@185[.]220[.]101[.]47/secure/login",
+      "detail": "host is a raw IP address, not a domain; '@' in URL \u2014 the real host is after the '@'; anchor text shows www.paypal.com but the link actually goes to 185.220.101.47"
+    },
+    {
+      "severity": "high",
+      "points": 25,
+      "title": "Dangerous attachment type: PayPal_Invoice.pdf.exe",
+      "detail": ".exe files are executable/scriptable and a top malware delivery vector."
+    },
+    {
+      "severity": "high",
+      "points": 20,
+      "title": "Double-extension attachment: PayPal_Invoice.pdf.exe",
+      "detail": "The real extension is the last one; the middle one is there to make the file look harmless."
+    }
+  ],
+  "urls": [
+    {
+      "url": "http://bit.ly/3xAmPle9",
+      "defanged": "hxxp://bit[.]ly/3xAmPle9",
+      "score": 15,
+      "reasons": [
+        "URL shortener hides the real destination"
+      ]
+    },
+    {
+      "url": "http://paypal.com@185.220.101.47/secure/login",
+      "defanged": "hxxp://paypal[.]com@185[.]220[.]101[.]47/secure/login",
+      "score": 75,
+      "reasons": [
+        "host is a raw IP address, not a domain",
+        "'@' in URL \u2014 the real host is after the '@'",
+        "anchor text shows www.paypal.com but the link actually goes to 185.220.101.47"
+      ]
+    },
+    {
+      "url": "https://www.paypal.com/account/verify",
+      "defanged": "hxxps://www[.]paypal[.]com/account/verify",
+      "score": 0,
+      "reasons": []
+    }
+  ],
+  "attachments": [
+    {
+      "filename": "PayPal_Invoice.pdf.exe",
+      "size_bytes": 96,
+      "sha256": "6f2b01debb2d0a9fd0100aae1ea2091c77d4c0ef339a2cc5e96432cc7b9e4307",
+      "extension": "exe",
+      "detected_type": "Windows executable (PE)",
+      "issues": [
+        "dangerous file type (.exe)",
+        "double extension ending in an executable type"
+      ]
+    }
+  ],
+  "iocs": {
+    "domains": [
+      "bit[.]ly",
+      "bulk-mailer-send[.]net",
+      "secure-login-center[.]xyz",
+      "support-desk-mail[.]com",
+      "www[.]paypal[.]com"
+    ],
+    "ips": [
+      "103.75.190.12",
+      "185.220.101.47"
+    ],
+    "urls": [
+      "hxxp://bit[.]ly/3xAmPle9",
+      "hxxp://paypal[.]com@185[.]220[.]101[.]47/secure/login",
+      "hxxps://www[.]paypal[.]com/account/verify"
+    ],
+    "sha256": [
+      "6f2b01debb2d0a9fd0100aae1ea2091c77d4c0ef339a2cc5e96432cc7b9e4307"
+    ]
+  }
+}

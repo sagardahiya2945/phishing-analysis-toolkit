@@ -1,0 +1,24 @@
+Return-Path: <notifications@github.com>
+Received: from out-24.smtp.github.com ([192.30.252.205]) by mx.example.com with ESMTPS; Tue, 24 Nov 2026 14:22:05 +0000
+Received: from github.com ([192.30.252.204]) by out-24.smtp.github.com; Tue, 24 Nov 2026 14:22:04 +0000
+Authentication-Results: mx.example.com; spf=pass smtp.mailfrom=github.com; dkim=pass header.d=github.com; dmarc=pass header.from=github.com
+From: "GitHub" <notifications@github.com>
+To: sagar@example.com
+Subject: [GitHub] A new sign-in from Chrome on Windows
+Date: Tue, 24 Nov 2026 14:22:05 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Hi Sagar,
+
+A new sign-in was recorded for your GitHub account from Chrome on Windows
+(Sonipat, India). If this was you, no action is needed.
+
+If you do not recognise this activity, review your account security here:
+https://github.com/settings/security
+
+You can also read our account security guide:
+https://docs.github.com/en/authentication/keeping-your-account-and-data-secure
+
+Thanks,
+The GitHub Team
