@@ -1,0 +1,34 @@
+Return-Path: <bounces@bulk-mailer-send.net>
+Received: from mail.bulk-mailer-send.net ([185.220.101.47]) by mx.example.com with ESMTP; Thu, 26 Nov 2026 09:12:44 +0000
+Received: from unknown ([103.75.190.12]) by mail.bulk-mailer-send.net; Thu, 26 Nov 2026 09:12:40 +0000
+Authentication-Results: mx.example.com; spf=fail (sender IP not authorised) smtp.mailfrom=bulk-mailer-send.net; dkim=fail (signature did not verify); dmarc=fail (p=reject) header.from=secure-login-center.xyz
+From: "PayPal Security" <security@secure-login-center.xyz>
+Reply-To: "PayPal Support" <replies@support-desk-mail.com>
+To: victim@example.com
+Subject: URGENT: Your account has been limited - verify within 24 hours
+Date: Thu, 26 Nov 2026 09:12:44 +0000
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="BOUNDARY42"
+
+--BOUNDARY42
+Content-Type: text/html; charset="utf-8"
+
+<html><body>
+<p>Dear Customer,</p>
+<p>We detected unusual sign-in activity on your PayPal account. Your account
+has been limited. You must verify your identity within 24 hours or it will
+be permanently suspended.</p>
+<p><a href="http://paypal.com@185.220.101.47/secure/login">https://www.paypal.com/account/verify</a></p>
+<p>Or use our backup link: http://bit.ly/3xAmPle9 to restore access.</p>
+<p>An invoice for your recent transaction is attached.</p>
+<p>PayPal Security Team</p>
+</body></html>
+
+--BOUNDARY42
+Content-Type: application/octet-stream; name="PayPal_Invoice.pdf.exe"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="PayPal_Invoice.pdf.exe"
+
+TVqQAFRoaXMgaXMgYSBmYWtlIGV4ZWN1dGFibGUgcGF5bG9hZCBmb3IgdGVzdGluZyBwdXJwb3NlcyBvbmx5LgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+
+--BOUNDARY42--

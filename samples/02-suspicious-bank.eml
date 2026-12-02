@@ -1,0 +1,19 @@
+Return-Path: <alerts@hdfc-notifications.com>
+Received: from smtp.hdfc-notifications.com ([203.0.113.88]) by mx.example.com with ESMTP; Wed, 25 Nov 2026 18:03:11 +0000
+Authentication-Results: mx.example.com; spf=pass smtp.mailfrom=hdfc-notifications.com; dkim=pass header.d=hdfc-notifications.com
+From: "HDFC Bank Alerts" <alerts@hdfc-notifications.com>
+Reply-To: "HDFC Helpdesk" <support@hdfc-helpdesk-mail.com>
+To: customer@example.com
+Subject: Action required: re-verify your netbanking profile
+Date: Wed, 25 Nov 2026 18:03:11 +0000
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+
+<html><body>
+<p>Dear Customer,</p>
+<p>As part of a security upgrade, please re-verify your netbanking profile
+to continue using online banking without interruption.</p>
+<p><a href="http://hdfc.netbanking.secure-update.xyz/verify">Verify your profile</a></p>
+<p>If you have already completed this step, please ignore this message.</p>
+<p>HDFC Bank Alerts</p>
+</body></html>
